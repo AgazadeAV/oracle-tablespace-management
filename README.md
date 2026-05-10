@@ -1,5 +1,9 @@
 # Oracle Tablespace Expansion Manual
 
+The archive containing all required scripts can be downloaded here:
+
+[Download scripts ZIP](./scripts/oracle-tablespace-management.zip)
+
 ## Disclaimer
 
 The procedure described in this document is **not the only possible way** to increase the size of an Oracle tablespace.
@@ -31,17 +35,17 @@ Proactive tablespace monitoring and extension help prevent space-related errors 
 
 The first step is to identify which tablespaces are close to reaching their maximum capacity.
 
-To do this, run the script [tablespace_check.cmd](scripts\tablespace_check\tablespace_check.cmd) on the Opera server.
+To do this, run the script [tablespace_check.cmd](./scripts/tablespace_check/tablespace_check.cmd) on the Opera server.
 
 After executing the script, a **Command Prompt** window will open and display output similar to the example below.
 
-![Screenshot](screenshots/screenshot_01_tablespace_check_output.png)
+![Screenshot](./screenshots/screenshot_01_tablespace_check_output.png)
 
 ***
 
 ## Step 2. Understanding the Script Output
 
-The script displays the current utilization level of Oracle tablespaces by comparing the total size of datafiles with the free space available inside each tablespace.
+The script reports current Oracle tablespace utilization by summarizing total allocated datafile size and available free space within each tablespace.
 
 ### Output Columns Description
 
@@ -74,7 +78,7 @@ The primary column to focus on is **PERCENT\_USED**.
 In general:
 
 *   Tablespaces with **usage above 85–90%** should be closely monitored.
-*   Tablespaces exceeding **90–95%** are strong candidates for immediate expansion.
+*   Tablespaces exceeding **90–95%** are should be considered for expansion.
 
 Additionally, you may manually review the **BYTES\_USED\_MB** and **BYTES\_FREE\_MB** columns to better understand the remaining capacity and independently assess how critical the situation is.
 
@@ -84,14 +88,14 @@ Based on this analysis, decide which tablespaces should be expanded.
 
 ## Step 4. Checking Tablespace Datafiles
 
-Once the target tablespaces are identified, run the second script [tablespace_files.cmd](scripts\tablespace_files\tablespace_files.cmd).
+Once the target tablespaces are identified, run the second script [tablespace_files.cmd](./scripts/tablespace_files/tablespace_files.cmd).
 
 This script displays:
 
 *   the number of datafiles for each tablespace
 *   the full filesystem path to each datafile
 
-![Screenshot](screenshots/screenshot_02_tablespace_files_output.png)
+![Screenshot](./screenshots/screenshot_02_tablespace_files_output.png)
 
 1.  Identify how many datafiles already exist.
 2.  Verify that the file paths shown by the script match the actual files in the filesystem.
@@ -133,9 +137,11 @@ Execute the statement by selecting the query and clicking the green **Run** butt
 
 If successful, SQL Developer will return the following message:
 
-    TABLESPACE FINDATA altered.
+```
+TABLESPACE FINDATA altered.
+```
 
-![Screenshot](screenshots/screenshot_03_add_datafile_success.png)
+![Screenshot](./screenshots/screenshot_03_add_datafile_success.png)
 
 ***
 
@@ -147,7 +153,7 @@ After the SQL statement completes successfully:
         D:\ORACLE\ORADATA\OPERA
 2.  Verify that the new datafile (e.g. `FINDATA03.DBF`) exists.
 
-![Screenshot](screenshots/screenshot_04_filesystem_check.png)
+![Screenshot](./screenshots/screenshot_04_filesystem_check.png)
 
 ***
 
@@ -155,8 +161,8 @@ After the SQL statement completes successfully:
 
 Re-run both scripts:
 
-*   [tablespace_check.cmd](scripts\tablespace_check\tablespace_check.cmd)
-*   [tablespace_files.cmd](scripts\tablespace_files\tablespace_files.cmd)
+*   [tablespace_check.cmd](./scripts/tablespace_check/tablespace_check.cmd)
+*   [tablespace_files.cmd](./scripts/tablespace_files/tablespace_files.cmd)
 
 Compare the new output with the previous results to confirm that:
 
@@ -164,8 +170,8 @@ Compare the new output with the previous results to confirm that:
 *   the usage percentage has dropped
 *   the new datafile is listed
 
-![Screenshot](screenshots/screenshot_05_tablespace_check_after.png)
-![Screenshot](screenshots/screenshot_06_tablespace_files_after.png)
+![Screenshot](./screenshots/screenshot_05_tablespace_check_after.png)
+![Screenshot](./screenshots/screenshot_06_tablespace_files_after.png)
 
 Once verified, the tablespace extension can be considered complete.
 
